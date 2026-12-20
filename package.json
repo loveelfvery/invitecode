@@ -1,0 +1,14 @@
+{
+  "name": "hero-neo-invitecode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI时代自救方舟 · Hero Neo 内推码与返现说明静态站",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loveelfvery/invitecode.git"
+  },
+  "homepage": "https://loveelfvery.github.io/invitecode/",
+  "scripts": {
+    "deploy:pages": "node scripts/deploy-gh-pages.mjs"
+  }
+}
