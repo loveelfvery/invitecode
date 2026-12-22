@@ -118,6 +118,17 @@ function renderCards(items) {
   bindCardActions(grid);
 }
 
+function hasInvite(p) {
+  return Boolean(p.inviteCode) && !p.invitePending;
+}
+
+function inviteDisplay(p) {
+  if (hasInvite(p)) {
+    return escapeHtml(p.inviteCode);
+  }
+  return '<span class="invite-pending">暂未开放邀请</span>';
+}
+
 function cardTemplate(p) {
   const tags = (p.featureTags || [])
     .map((t) => `<span>${escapeHtml(t)}</span>`)
@@ -125,6 +136,10 @@ function cardTemplate(p) {
   const guides = (p.guides || [])
     .map((g) => `<li>${escapeHtml(g)}</li>`)
     .join("");
+  const copyBtn = hasInvite(p)
+    ? `<button type="button" class="btn btn-ghost" data-copy="${escapeHtml(p.inviteCode)}">📋 一键复制</button>`
+    : "";
+  const primaryLabel = hasInvite(p) ? "复制代码并打开官网 ↗" : "打开官网 ↗";
 
   return `
     <article class="platform-card" data-id="${escapeHtml(p.id)}">
@@ -140,10 +155,8 @@ function cardTemplate(p) {
       <div class="feature-tags">${tags}</div>
       <div class="invite-box">
         <div class="invite-label">内推码</div>
-        <div class="invite-code" data-code>${escapeHtml(p.inviteCode)}</div>
-        <div class="invite-actions">
-          <button type="button" class="btn btn-ghost" data-copy="${escapeHtml(p.inviteCode)}">📋 一键复制</button>
-        </div>
+        <div class="invite-code" data-code>${inviteDisplay(p)}</div>
+        <div class="invite-actions">${copyBtn}</div>
       </div>
       <span class="guide" data-guides="${escapeHtml(p.id)}">
         <details>
@@ -152,8 +165,8 @@ function cardTemplate(p) {
         </details>
       </span>
       <div class="card-footer">
-        <button type="button" class="btn btn-gold btn-primary-block" data-register data-url="${escapeHtml(p.url)}" data-code="${escapeHtml(p.inviteCode)}">
-          复制代码并打开官网 ↗
+        <button type="button" class="btn btn-gold btn-primary-block" data-register data-url="${escapeHtml(p.url)}" data-code="${escapeHtml(p.inviteCode || "")}" data-has-invite="${hasInvite(p) ? "1" : "0"}">
+          ${primaryLabel}
         </button>
         <button type="button" class="btn btn-danger-outline" data-scroll="#contact">🧧 兑红包</button>
       </div>
@@ -169,12 +182,12 @@ function renderTable(items) {
     <tr>
       <td><strong>${escapeHtml(p.name)}</strong><br><small style="color:var(--text-faint)">${escapeHtml(p.company)}</small></td>
       <td>${escapeHtml(p.categoryLabel)}</td>
-      <td class="mono">${escapeHtml(p.inviteCode)}</td>
+      <td class="mono">${hasInvite(p) ? escapeHtml(p.inviteCode) : "暂未开放"}</td>
       <td>${escapeHtml(p.earnings)}</td>
       <td>
         <div class="table-actions">
-          <button type="button" class="btn btn-ghost" data-copy="${escapeHtml(p.inviteCode)}">复制</button>
-          <button type="button" class="btn btn-outline" data-register data-url="${escapeHtml(p.url)}" data-code="${escapeHtml(p.inviteCode)}">去注册 ↗</button>
+          ${hasInvite(p) ? `<button type="button" class="btn btn-ghost" data-copy="${escapeHtml(p.inviteCode)}">复制</button>` : ""}
+          <button type="button" class="btn btn-outline" data-register data-url="${escapeHtml(p.url)}" data-code="${escapeHtml(p.inviteCode || "")}" data-has-invite="${hasInvite(p) ? "1" : "0"}">去注册 ↗</button>
         </div>
       </td>
     </tr>
@@ -192,11 +205,18 @@ function bindCardActions(root) {
     btn.addEventListener("click", () => {
       const code = btn.getAttribute("data-code");
       const url = btn.getAttribute("data-url");
-      copyText(code).then(() => {
+      const withInvite = btn.getAttribute("data-has-invite") === "1";
+      const open = () => {
         if (url) {
           window.open(url, "_blank", "noopener,noreferrer");
         }
-      });
+      };
+      if (withInvite && code) {
+        copyText(code).then(open);
+      } else {
+        open();
+        showToast("已打开官网（该平台暂未开放邀请码）");
+      }
     });
   });
 }

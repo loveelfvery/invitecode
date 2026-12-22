@@ -600,6 +600,14 @@ img {
   word-break: break-all;
 }
 
+.invite-code .invite-pending {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
 .invite-actions {
   display: flex;
   gap: 8px;

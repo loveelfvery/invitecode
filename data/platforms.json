@@ -98,5 +98,67 @@
       "注册前确认链接参数完整或码 CCfnW9 已绑定。",
       "达标后微信 happy9852110 发截图，核对后发 1 元红包。"
     ]
+  },
+  {
+    "id": "eliteai-appen",
+    "name": "Elite AI",
+    "company": "Appen 精英智训",
+    "url": "https://eliteai.appen.com.cn/i/NT57R2",
+    "inviteCode": "NT57R2",
+    "category": "ai-training",
+    "categoryLabel": "AI 智训协作",
+    "ribbon": "Appen · Elite 通道",
+    "reward": "经本站邀请链注册并达标，Hero Neo 补贴 1 元红包",
+    "earnings": "按项目与质检档位结算 · 远程弹性参与",
+    "description": "Elite AI 面向有学科或行业背景的参与者，承接大模型相关的标注、评测与专家判断类任务，流程与 Appen 体系衔接，适合希望接国际化智训项目的远程从业者。",
+    "audience": "理工、语言、商科、法务医疗等背景，英文读写尚可者优先",
+    "featureTags": ["Appen 官方域名", "邀请链绑定", "远程"],
+    "guides": [
+      "请从本站 eliteai 邀请地址进入，核对 NT57R2 是否在注册流程中生效。",
+      "简历与技能领域写清楚，利于匹配高单价项目。",
+      "开通或完成首单后截图联系 Hero Neo，登记 1 元返现。"
+    ]
+  },
+  {
+    "id": "zhihu-shijie",
+    "name": "知乎 · 识界",
+    "company": "知乎",
+    "url": "https://expertdata.zhihu.com/",
+    "inviteCode": "",
+    "invitePending": true,
+    "category": "ai-training",
+    "categoryLabel": "AI 智训协作",
+    "ribbon": "知乎系 · 识界",
+    "reward": "邀请功能暂未上线；用本站入口注册并达标，仍可联系 Hero Neo 领资料与 1 元感谢红包",
+    "earnings": "专家协作型任务 · 规则以识界站内公示为准",
+    "description": "识界是知乎侧面向领域专家的数据与智训协作入口，侧重专业判断与内容质量相关任务。当前官方尚未开放邀请码绑定，可先登记入驻，待邀请能力上线后再补绑。",
+    "audience": "各垂直领域有长期积累的内容创作者、研究者与资深职场人",
+    "featureTags": ["知乎官方", "邀请待开放", "全线上"],
+    "guides": [
+      "直接从本站链接进入 expertdata.zhihu.com 完成注册，勿使用非官方镜像。",
+      "平台暂未提供邀请码字段，注册成功页请截图留存，便于日后补绑与返现登记。",
+      "流程或邀请规则更新时，Hero Neo 会在本站同步说明。"
+    ]
+  },
+  {
+    "id": "baidu-wenxin-expert",
+    "name": "一言标注专家平台",
+    "company": "百度 · 文心",
+    "url": "https://wenxinexpert.baidu.com/",
+    "inviteCode": "",
+    "invitePending": true,
+    "category": "ai-training",
+    "categoryLabel": "AI 智训协作",
+    "ribbon": "百度系 · 文心专家",
+    "reward": "邀请功能暂未上线；经本站入口入驻并达标，可兑 1 元感谢红包",
+    "earnings": "按任务类型与验收标准结算 · 远程参与",
+    "description": "一言标注专家平台面向各行业专家，参与大模型训练相关的标注、评测与专业知识类协作。目前尚无站内邀请码，建议先完成注册与认证，关注后续是否开放推荐绑定。",
+    "audience": "产研、教育、医疗、法律、金融等具备领域话语权的从业者",
+    "featureTags": ["百度官方", "邀请待开放", "远程"],
+    "guides": [
+      "通过本站 wenxinexpert 官方域名注册，不要从第三方「代注册」链接进。",
+      "暂无邀请码可填，完成实名/资料审核后保留成功页截图。",
+      "若百度后续开放邀请或内推入口，本站会更新对应码与操作说明。"
+    ]
   }
 ]

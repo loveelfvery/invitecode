@@ -39,6 +39,9 @@ npm run deploy:pages
 | Talents AI | https://www.talents-ai.com/i/CFM2S8?s=dashboard&sid=pmgdNzBZAyXq | `CFM2S8` |
 | Bencher AI | https://bencherai.com/invitation?ref=AQMQU6 | `AQMQU6` |
 | 字节 · Xpert | https://corexpertdata.com/x/lb-CCfnW9t | `CCfnW9` |
+| Elite AI | https://eliteai.appen.com.cn/i/NT57R2 | `NT57R2` |
+| 知乎 · 识界 | https://expertdata.zhihu.com/ | 暂未开放邀请 |
+| 百度 · 一言标注 | https://wenxinexpert.baidu.com/ | 暂未开放邀请 |
 
 复制 `platforms.json` 中任意一条对象并按同样字段追加即可扩展更多平台。
 
